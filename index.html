@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkinBot - A little care, every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js & OrbitControls for 3D Wireframe Head -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <!-- Top Rainbow Ribbon -->
+  <div class="top-rainbow-bar"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="uni-badges">
+        <span class="badge badge-red">M+C</span>
+        <span class="badge badge-blue">MUC</span>
+      </div>
+      <div class="brand-group">
+        <div class="brand-title">
+          <span class="smile-icon">😊</span>
+          <span class="brand-name">SkinBot<span class="brand-dot">.</span></span>
+        </div>
+        <span class="brand-subtitle">Dr. Asmaa Thabet</span>
+      </div>
+    </div>
+
+    <!-- Navigation (Shows on Dashboard) -->
+    <nav class="header-nav" id="headerNav" style="display: none;">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">My analysis</a>
+      <a href="#" class="nav-link">My routine</a>
+      <div class="user-pill">
+        <span class="user-initial">G</span>
+        <span class="user-name">Guest</span>
+      </div>
+    </nav>
+
+    <div class="header-right">
+      <span class="header-slogan" id="headerSlogan">A little care, every day.</span>
+      <button class="btn-pill-light" id="pauseAnimBtn">
+        <span class="btn-icon">⏸</span> Pause animations
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+
+    <!-- ================= VIEW 1: AUTHENTICATION / WELCOME ================= -->
+    <section class="auth-card-wrapper" id="authView">
+      <!-- Left Peach Hero Card -->
+      <div class="hero-peach-card">
+        <h1 class="hero-title">Welcome to<br>SkinBot.</h1>
+        <p class="hero-desc">A clearer look at your skin.<br>A simpler everyday routine.</p>
+
+        <div class="bot-mascot-container">
+          <div class="sun-glow"></div>
+          <div class="bot-mirror-mascot">
+            <div class="mirror-head">
+              <div class="mascot-face">
+                <div class="mascot-eye left"></div>
+                <div class="mascot-eye right"></div>
+                <div class="mascot-blush left"></div>
+                <div class="mascot-blush right"></div>
+                <div class="mascot-smile"></div>
+              </div>
+            </div>
+            <div class="mirror-stem"></div>
+            <div class="mirror-base"></div>
+          </div>
+          <span class="mascot-whisper">Go on, say hello.</span>
+        </div>
+
+        <div class="mascot-actions">
+          <button class="btn-pill-peach" id="danceBtn">♪ Dance, please</button>
+          <button class="btn-pill-peach" id="bubbleBreakBtn1">Bubble break ↗</button>
+        </div>
+        <p class="hero-card-footer">A little care. A little fun.</p>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="login-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogIn">Log In</button>
+          <button class="auth-tab" id="tabCreate">Create Account</button>
+        </div>
+
+        <h2 class="auth-headline">Welcome back.</h2>
+        <p class="auth-subline">Log in to your SkinBot account on this device.</p>
+
+        <form class="auth-form" onsubmit="event.preventDefault(); goToDashboard();">
+          <div class="form-group">
+            <label>Email or phone number</label>
+            <input type="text" placeholder="Email or phone number" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" required>
+          </div>
+          <button type="submit" class="btn-primary-berry">Log In →</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button class="btn-outline-wide" onclick="goToDashboard()">Take a look around</button>
+
+        <p class="auth-disclaimer">
+          <span class="lock-icon">🔒</span> Accounts stay in this browser. Details and notes are not encrypted; passwords cannot be recovered.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: DASHBOARD / 3D ANALYSIS ================= -->
+    <section class="dashboard-wrapper" id="dashboardView" style="display: none;">
+      <!-- Left Dashboard Panel -->
+      <div class="dash-left-panel">
+        <span class="greeting-badge">Hello, you.</span>
+        <h1 class="dash-title">Let’s take care<br>of your skin.</h1>
+        <p class="dash-subtitle">A photo, a few notes, and a routine that's yours.<br>Make a little time for yourself.</p>
+
+        <div class="dash-main-actions">
+          <button class="btn-dark-pill" id="openCameraBtn">
+            <span>📷</span> Take a photo
+          </button>
+          <button class="btn-link-action" id="openRoutineBtn">My routine →</button>
+        </div>
+
+        <div class="steps-indicator">
+          <span>📷 Your photo</span>
+          <span>Your notes</span>
+          <span>Your routine</span>
+        </div>
+
+        <!-- Color Customizer -->
+        <div class="color-picker-box">
+          <label>Pick your color</label>
+          <div class="color-swatches">
+            <button class="swatch active" data-color="peach"><span class="swatch-dot peach"></span> Peach</button>
+            <button class="swatch" data-color="sky"><span class="swatch-dot sky"></span> Sky</button>
+            <button class="swatch" data-color="mint"><span class="swatch-dot mint"></span> Mint</button>
+            <button class="swatch" data-color="berry"><span class="swatch-dot berry"></span> Berry</button>
+            <button class="swatch" data-color="sunny"><span class="swatch-dot sunny"></span> Sunny</button>
+          </div>
+          <button class="btn-surprise" id="surpriseColorBtn">Surprise me ✨</button>
+        </div>
+
+        <!-- Mini Bubble Break -->
+        <div class="mini-bubble-card" id="bubbleBreakBtn2">
+          <div class="bubble-info">
+            <strong>A tiny bubble break?</strong>
+            <span>Eight bubbles. Zero pressure.</span>
+          </div>
+          <span class="arrow-icon">→</span>
+        </div>
+      </div>
+
+      <!-- Right 3D Mirror Dome -->
+      <div class="dash-right-mirror">
+        <div class="mirror-dome-top">
+          <span class="dome-tag">• Meet your skin, in 3D &nbsp; 360°</span>
+        </div>
+
+        <!-- Circular Mirror Screen containing Three.js 3D Wireframe -->
+        <div class="mirror-device-frame">
+          <div class="mirror-glass-circle" id="threeDContainer">
+            <div class="loading-3d" id="loading3D">Loading 3D Sensor...</div>
+          </div>
+          <div class="mirror-metallic-stem"></div>
+          <div class="mirror-heavy-base"></div>
+        </div>
+
+        <!-- Controls for 3D model -->
+        <div class="mirror-footer-controls">
+          <div class="control-status">
+            <span>Drag to turn</span>
+            <small id="rotStatusText">Rotation active</small>
+          </div>
+          <div class="action-buttons-group">
+            <button class="btn-control-chip" id="toggleRotateBtn">⏸ Pause</button>
+            <button class="btn-control-chip" id="reset3DBtn">↺ Reset</button>
+          </div>
+          <button class="btn-twirl" id="twirlBtn">↺ Give it a twirl</button>
+          <span class="caption-note">Illustrative 3D model</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= CAMERA & SENSOR MODAL ================= -->
+  <div class="modal-overlay" id="cameraModal" style="display: none;">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Camera Skin Sensor</h3>
+        <button class="modal-close-btn" id="closeCameraBtn">✕</button>
+      </div>
+
+      <div class="camera-stream-wrapper">
+        <video id="webcamVideo" autoplay playsinline></video>
+        <canvas id="captureCanvas" style="display: none;"></canvas>
+        <div class="scan-overlay-target">
+          <div class="scan-reticle"></div>
+          <div class="scan-beam"></div>
+        </div>
+      </div>
+
+      <div class="hardware-enhancements">
+        <label><input type="checkbox" id="wbFixToggle" checked> Auto White-Balance Correction</label>
+        <label><input type="checkbox" id="glareMaskToggle" checked> Specular Glare Compensation</label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary-berry" id="snapPhotoBtn">Capture & Analyze Frame</button>
+      </div>
+
+      <!-- Result Card -->
+      <div class="analysis-result-box" id="analysisResult" style="display: none;">
+        <h4>Analysis Result</h4>
+        <div class="detected-badge" id="skinTypeResult">Analyzing...</div>
+        <div class="confidence-bars" id="confidenceBars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Notice -->
+  <footer class="app-footer">
+    <span>SkinBot · A little time for you.</span>
+    <span>Experimental skin analysis · Not medical advice</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
